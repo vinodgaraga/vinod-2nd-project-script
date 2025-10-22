@@ -1,0 +1,68 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+ 
+# Usage: perl compare_files.pl file1.txt file2.txt
+ 
+# Check for correct number of arguments
+if (@ARGV != 2) {
+    die "Usage: perl $0 <file1> <file2>\n";
+}
+ 
+my ($file1, $file2) = @ARGV;
+ 
+# Read both files into hashes
+my %file1_lines;
+my %file2_lines;
+ 
+open(my $fh1, '<', $file1) or die "Cannot open $file1: $!";
+while (<$fh1>) {
+    chomp;
+    $file1_lines{$_} = 1;
+}
+close $fh1;
+ 
+open(my $fh2, '<', $file2) or die "Cannot open $file2: $!";
+while (<$fh2>) {
+    chomp;
+    $file2_lines{$_} = 1;
+}
+close $fh2;
+ 
+# Find differences
+my @only_in_file1 = grep { !exists $file2_lines{$_} } keys %file1_lines;
+my @only_in_file2 = grep { !exists $file1_lines{$_} } keys %file2_lines;
+my @common_lines  = grep { exists $file2_lines{$_} } keys %file1_lines;
+ 
+# Print formatted report
+print "\n==================== File Comparison Report ====================\n";
+print "File 1: $file1\n";
+print "File 2: $file2\n";
+print "===============================================================\n";
+ 
+print "\nLines only in $file1:\n";
+print "---------------------------------------------------------------\n";
+if (@only_in_file1) {
+    print join("\n", sort @only_in_file1), "\n";
+} else {
+    print "[None]\n";
+}
+ 
+print "\nLines only in $file2:\n";
+print "---------------------------------------------------------------\n";
+if (@only_in_file2) {
+    print join("\n", sort @only_in_file2), "\n";
+} else {
+    print "[None]\n";
+}
+ 
+print "\nCommon lines in both files (for reference):\n";
+print "---------------------------------------------------------------\n";
+if (@common_lines) {
+    print join("\n", sort @common_lines), "\n";
+} else {
+    print "[No common lines]\n";
+}
+ 
+print "===============================================================\n";
+print "Comparison complete.\n";
