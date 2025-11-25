@@ -1,0 +1,33 @@
+####Cell padding for cells in innovus ######
+Set cells {call list} 
+foreach i $b {
+	delete_cell_padding $i
+	set_inst_padding -inst $i -left_side 3 -right_side 3 -top_side 1 -bottom_side 1
+}
+######Bound creation#######
+set rxpp { i_sms_ifc_func_X_IFG_LOOP_3__wr_ctl_X_wr_ctl_X_rxpp2sms_e1_valid_fo_reg_0_  i_sms_ifc_func_X_IFG_LOOP_1__wr_ctl_X_wr_ctl_X_rxpp2sms_e1_valid_fo_reg_0_ }
+
+create_group -type region -rects {1718.69000 911.91500 1728.15750 902.44700} -name rxpp_reg
+update_group -add -objs $rxpp -name rxpp_reg
+
+#######Delete route and reroute  on other layers#######
+delete_routes -net U_DFT_TOP_IP_0/FE_OFN6995827_n 
+set_route_attributes -route_rule 1w2s_rule -bottom_preferred_routing_layer M7 -top_preferred_routing_layer M14 -nets U_DFT_TOP_IP_0/FE_OFN6995827_n 
+
+####halo creation of all macros#####
+delete_place_halo -all_macros
+create_place_halo -halo_deltas 1 1 1 1 -all_macros
+
+###density checking particular area####
+report_density_in_area -area {{1700 423} {1758 31}} --> to find the area in particular area
+
+#####path group creation######
+group_path -from i_fpprx_term_X_i_fpprx_term_issu_xlate_X_fpp2tcam_e_res_tcam0_phase_d_reg_4_/CK -name R1
+set_path_group_options R1 -weight 5
+set_path_group_options R1 -effort_level high
+
+
+
+
+
+
