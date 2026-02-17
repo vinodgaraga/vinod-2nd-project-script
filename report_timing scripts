@@ -1,0 +1,5 @@
+set PVN_to_PVU_cells [ list \
+                      ]
+foreach cell_list $PVN_to_PVU_cells {
+             report_timing -retime aocv -late -path_type full_clock -nets -through $cell_list >> ../rep/${i_current_view}_PVN_to_PVU_timing_margin_before_VT_conversion.rep 
+    }
